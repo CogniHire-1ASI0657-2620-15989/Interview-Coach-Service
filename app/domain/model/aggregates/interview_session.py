@@ -41,6 +41,10 @@ class InterviewSession:
     def can_ask_another_question(self) -> bool:
         return self.status == InterviewSessionStatus.ACTIVE and self.question_count < self.MAX_QUESTIONS
 
+    @property
+    def is_ready_to_complete(self) -> bool:
+        return self.status == InterviewSessionStatus.READY_TO_COMPLETE
+
     def add_message(self, speaker: MessageSpeaker, content: str, created_at: datetime) -> TranscriptMessage:
         normalized_content = content.strip()
         if not normalized_content:
@@ -61,12 +65,14 @@ class InterviewSession:
         self.messages.append(message)
         if speaker == MessageSpeaker.COACH:
             self.question_count += 1
+        elif self.question_count == self.MAX_QUESTIONS:
+            self.status = InterviewSessionStatus.READY_TO_COMPLETE
         self.updated_at = created_at
         return message
 
     def complete(self, report: InterviewReport, completed_at: datetime) -> None:
-        if self.status != InterviewSessionStatus.ACTIVE:
-            raise ValueError("Only an active interview session can be completed.")
+        if self.status not in (InterviewSessionStatus.ACTIVE, InterviewSessionStatus.READY_TO_COMPLETE):
+            raise ValueError("Only an active or ready interview session can be completed.")
         self.status = InterviewSessionStatus.COMPLETED
         self.report = report
         self.completed_at = completed_at

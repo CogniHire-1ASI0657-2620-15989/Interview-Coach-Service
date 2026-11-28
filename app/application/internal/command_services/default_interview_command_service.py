@@ -91,7 +91,7 @@ class DefaultInterviewCommandService(InterviewCommandService):
         session = await self._repository.find_by_id_and_user(session_id, user_id)
         if session is None:
             raise ValueError("Interview session not found.")
-        if session.status != InterviewSessionStatus.ACTIVE:
+        if session.status not in (InterviewSessionStatus.ACTIVE, InterviewSessionStatus.READY_TO_COMPLETE):
             raise ValueError("Interview session is no longer active.")
         return session
 

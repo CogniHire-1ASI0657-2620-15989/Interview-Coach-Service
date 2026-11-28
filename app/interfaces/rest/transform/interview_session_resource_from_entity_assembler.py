@@ -19,6 +19,7 @@ class InterviewSessionResourceFromEntityAssembler:
             status=session.status.value,
             question_count=session.question_count,
             max_questions=session.MAX_QUESTIONS,
+            is_ready_to_complete=session.is_ready_to_complete,
             created_at=session.created_at,
             updated_at=session.updated_at,
             completed_at=session.completed_at,

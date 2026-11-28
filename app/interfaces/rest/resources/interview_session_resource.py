@@ -32,6 +32,7 @@ class InterviewSessionResource(BaseModel):
     status: str
     question_count: int
     max_questions: int
+    is_ready_to_complete: bool
     created_at: datetime
     updated_at: datetime
     completed_at: datetime | None
