@@ -129,6 +129,8 @@ def test_full_interview_flow_stops_at_six_questions_and_generates_report() -> No
                 SubmitInterviewResponseCommand(user_id=7, session_id=interview.id, content=f"Respuesta {number}")
             )
 
+        assert interview.status.value == "ready_to_complete"
+        assert interview.is_ready_to_complete
         completed = await service.handle_complete(CompleteInterviewCommand(user_id=7, session_id=interview.id))
         return completed, llm, commits
 

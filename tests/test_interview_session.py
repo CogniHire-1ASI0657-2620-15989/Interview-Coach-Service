@@ -45,3 +45,15 @@ def test_session_rejects_messages_after_completion() -> None:
 
     with pytest.raises(ValueError, match="active interview session"):
         session.add_message(MessageSpeaker.CANDIDATE, "Late answer", datetime.now(timezone.utc))
+
+
+def test_sixth_response_marks_session_ready_to_complete() -> None:
+    session = build_session()
+    now = datetime.now(timezone.utc)
+
+    for index in range(6):
+        session.add_message(MessageSpeaker.COACH, f"Question {index + 1}", now)
+    session.add_message(MessageSpeaker.CANDIDATE, "Final answer", now)
+
+    assert session.status == InterviewSessionStatus.READY_TO_COMPLETE
+    assert session.is_ready_to_complete
